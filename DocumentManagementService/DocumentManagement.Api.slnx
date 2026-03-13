@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Libraries/">
+    <Project Path="DocumentManagement.Business/DocumentManagement.Business.csproj" />
+    <Project Path="DocumentManagement.Core/DocumentManagement.Core.csproj" />
+    <Project Path="DocumentManagement.Entities/DocumentManagement.Entities.csproj" />
+    <Project Path="DocumentManagement.Infrastructure/DocumentManagement.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Presentations/">
+    <Project Path="DocumentManagement.Api/DocumentManagement.Api.csproj" />
+  </Folder>
+</Solution>

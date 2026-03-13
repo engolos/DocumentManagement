@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  elasticsearch:
+    image: elasticsearch:8.19.12
+    environment:
+      - xpack.security.enabled=false
+      - discovery.type=single-node
+    ports:
+      - 9200:9200
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    networks:
+      - documentmanagement-network
+
+  kibana:
+    image: kibana:8.19.12
+    ports:
+      - 5601:5601
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    depends_on:
+      - elasticsearch
+    networks:
+      - documentmanagement-network
+
+  elasticsearch-init:
+    image: curlimages/curl:8.12.1
+    depends_on:
+      - elasticsearch
+    volumes:
+      - ./DocumentManagementService/DocumentManagement.Api/scripts/init-elasticsearch.sh:/init-elasticsearch.sh:ro
+    entrypoint: ["sh", "/init-elasticsearch.sh"]
+    networks:
+      - documentmanagement-network
+
+  postgres-document:
+    image: postgres:16
+    container_name: postgres-document
+    environment:
+      POSTGRES_DB: document_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - document_data:/var/lib/postgresql/data
+      - ./DocumentManagementService/DocumentManagement.Api/scripts/init-document-db.sql:/docker-entrypoint-initdb.d/01-init-document-db.sql:ro
+    networks:
+      - documentmanagement-network
+
+  document-api:
+    build:
+      context: ./DocumentManagementService
+      dockerfile: DocumentManagement.Api/Dockerfile
+    container_name: document-api
+    depends_on:
+      - postgres-document
+      - elasticsearch
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ConnectionStrings__PostgreSql: Host=postgres-document;Port=5432;Database=document_db;Username=postgres;Password=postgres
+      Elasticsearch__Url: http://elasticsearch:9200
+      Elasticsearch__IndexName: document_metadata
+    ports:
+      - "5001:8080"
+    networks:
+      - documentmanagement-network
+
+volumes:
+  elasticsearch-data:
+  document_data:
+
+networks:
+  documentmanagement-network:
+    driver: bridge

@@ -1,0 +1,8 @@
+.dotnet/
+.vs/
+bin/
+obj/
+Çıktılar/
+*.pdf
+*.png
+*.excalidraw
