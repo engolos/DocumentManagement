@@ -1,0 +1,237 @@
+
+
+GET /document_metadata/_search
+
+
+POST document_metadata/_update/1
+{
+  "doc": {
+    "documentId": 1,
+    "documentKey": "Örnek",
+    "metadata": {
+      "fileName": "Örnek.pdf",
+      "contentType": "application/pdf",
+      "contractDate": "2026-03-13T00:00:00Z",
+      "keywords": [
+        "Sözleşme",
+        "Müşteri",
+        "Elektrik",
+        "Dağıtım",
+        "Örnek",
+        "ABC"
+      ]
+    },
+    "hash": "A6A0AC77EC2A92598CF652AB079A59B7E096F54520C62582E7519F07D9CB31AB"
+  }
+}
+
+
+
+POST document_metadata/_doc
+{
+  "id": 4,
+  "documentId": 2,
+  "documentKey": "Test",
+  "metadata": {
+    "fileName": "Test.pdf",
+    "contentType": "application/pdf",
+    "contractDate": "2026-04-16T00:00:00Z",
+    "uploadedBy": "system",
+    "department": "legal",
+    "keywords": [
+      "Sözleşme",
+      "Müşteri",
+      "Elektrik",
+      "Dağıtım",
+      "Test",
+      "ABC"
+    ],
+    "hash": "475B4B5A3D042DD6E53A6DFABF9A448B1DBAC6124C6697CA7AF21917178392F3",
+    "createdAt": "2026-03-13T11:05:00Z"
+  }
+}
+
+
+POST document_metadata/_doc
+{
+  "id": 5,
+  "documentId": 3,
+  "documentKey": "Veri",
+  "metadata": {
+    "fileName": "Veri.pdf",
+    "contentType": "application/pdf",
+    "contractDate": "2026-03-13T00:00:00Z",
+    "uploadedBy": "system",
+    "department": "legal",
+    "keywords": [
+      "Veri",
+      "XYZ",
+      "Danışmanlık",
+      "Bakım"
+    ],
+    "hash": "DE0346EC615F67163FEE95CD83C4C5044244DB563E5192C06CA0A571B9C5E355",
+    "createdAt": "2026-03-13T11:05:00Z"
+  }
+}
+
+
+
+Çıktılar:
+
+{
+  "took": 31,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 6,
+      "relation": "eq"
+    },
+    "max_score": 1,
+    "hits": [
+      {
+        "_index": "document_metadata",
+        "_id": "2",
+        "_score": 1,
+        "_source": {
+          "id": 2,
+          "documentId": 1002,
+          "documentKey": "DOC-2026-0002",
+          "metadata": {
+            "fileName": "nda.pdf",
+            "contentType": "application/pdf",
+            "contractDate": "2026-03-10T00:00:00Z",
+            "uploadedBy": "system",
+            "department": "procurement",
+            "keywords": [
+              "nda",
+              "supplier"
+            ],
+            "hash": "F6E5D4C3B2A1",
+            "createdAt": "2026-03-13T10:05:00Z"
+          }
+        }
+      },
+      {
+        "_index": "document_metadata",
+        "_id": "hxtI55wB9Xs-rthMJaJn",
+        "_score": 1,
+        "_source": {
+          "name": "foo",
+          "title": "bar"
+        }
+      },
+      {
+        "_index": "document_metadata",
+        "_id": "iBtT55wB9Xs-rthMpaLr",
+        "_score": 1,
+        "_source": {
+          "id": 4,
+          "documentId": 2,
+          "documentKey": "Test",
+          "metadata": {
+            "fileName": "Test.pdf",
+            "contentType": "application/pdf",
+            "contractDate": "2026-04-16T00:00:00Z",
+            "uploadedBy": "system",
+            "department": "legal",
+            "keywords": [
+              "Sözleşme",
+              "Müşteri",
+              "Elektrik",
+              "Dağıtım",
+              "Test"
+            ],
+            "hash": "475B4B5A3D042DD6E53A6DFABF9A448B1DBAC6124C6697CA7AF21917178392F3",
+            "createdAt": "2026-03-13T11:05:00Z"
+          }
+        }
+      },
+      {
+        "_index": "document_metadata",
+        "_id": "1",
+        "_score": 1,
+        "_source": {
+          "id": 1,
+          "documentId": 1,
+          "documentKey": "Örnek",
+          "metadata": {
+            "fileName": "Örnek.pdf",
+            "contentType": "application/pdf",
+            "contractDate": "2026-03-13T00:00:00Z",
+            "uploadedBy": "admin",
+            "department": "legal",
+            "keywords": [
+              "Sözleşme",
+              "Müşteri",
+              "Elektrik",
+              "Dağıtım",
+              "Örnek",
+              "ABC"
+            ],
+            "hash": "A1B2C3D4E5F6",
+            "createdAt": "2026-03-13T10:00:00Z"
+          },
+          "hash": "A6A0AC77EC2A92598CF652AB079A59B7E096F54520C62582E7519F07D9CB31AB"
+        }
+      },
+      {
+        "_index": "document_metadata",
+        "_id": "iRtW55wB9Xs-rthMa6LI",
+        "_score": 1,
+        "_source": {
+          "id": 4,
+          "documentId": 2,
+          "documentKey": "Test",
+          "metadata": {
+            "fileName": "Test.pdf",
+            "contentType": "application/pdf",
+            "contractDate": "2026-04-16T00:00:00Z",
+            "uploadedBy": "system",
+            "department": "legal",
+            "keywords": [
+              "Sözleşme",
+              "Müşteri",
+              "Elektrik",
+              "Dağıtım",
+              "Test",
+              "ABC"
+            ],
+            "hash": "475B4B5A3D042DD6E53A6DFABF9A448B1DBAC6124C6697CA7AF21917178392F3",
+            "createdAt": "2026-03-13T11:05:00Z"
+          }
+        }
+      },
+      {
+        "_index": "document_metadata",
+        "_id": "ihtW55wB9Xs-rthMtKI-",
+        "_score": 1,
+        "_source": {
+          "id": 5,
+          "documentId": 3,
+          "documentKey": "Veri",
+          "metadata": {
+            "fileName": "Veri.pdf",
+            "contentType": "application/pdf",
+            "contractDate": "2026-03-13T00:00:00Z",
+            "uploadedBy": "system",
+            "department": "legal",
+            "keywords": [
+              "Veri",
+              "XYZ",
+              "Danışmanlık",
+              "Bakım"
+            ],
+            "hash": "DE0346EC615F67163FEE95CD83C4C5044244DB563E5192C06CA0A571B9C5E355",
+            "createdAt": "2026-03-13T11:05:00Z"
+          }
+        }
+      }
+    ]
+  }
+}
